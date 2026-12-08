@@ -97,6 +97,10 @@ These are args currently supported:
   - `ls [--stale] [--svg <group>]` : List all subvolumes and their state (in-use, stale, stale-with-snapshot)
   - `delete <filesystem> <subvolume> [subvolumegroup]` : Delete a stale subvolume and its OMAP metadata
 
+- `fast-diff` : Enable the RBD image features `exclusive-lock`, `object-map` and `fast-diff` on older PVC images, as needed by ceph-csi.
+  - `ls [--pool <pool>] [--rados-namespace <ns>] [--pvc-namespace <ns>] [-o table|json]` : List RBD PVCs whose image is missing the features and whether they are in use
+  - `enable <pvc-namespace>/<pvc> [...] | --all [--dry-run]` : Enable the features and rebuild the object-map for images that are not mounted, attached or mapped
+
 - `cephfs-snap` : Identify and clean up orphaned snapshots that have no corresponding VolumeSnapshotContent.
   - `ls [--orphaned] [--filesystem <fs>] [--svg <group>]` : List all snapshots and their state (bound, orphaned)
   - `delete <filesystem> <subvolume> <snapshot> [--svg <group>]` : Delete an orphaned snapshot and its OMAP metadata
@@ -137,6 +141,7 @@ Visit docs below for complete details about each command and their flags uses.
 1. [Multus validation](docs/multus.md)
 1. [Subvolume cleanup](docs/subvolume.md)
 1. [Snapshot cleanup](docs/cephfs-snapshots.md)
+1. [Enable fast-diff on RBD images](docs/fast-diff.md)
 
 ## Examples
 
