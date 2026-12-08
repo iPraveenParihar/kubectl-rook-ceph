@@ -51,6 +51,7 @@ func addcommands() {
 		command.SubvolumeCmd,
 		command.RadosCmd,
 		command.FlattenRBDPVCCmd,
+		command.FastDiffCmd,
 		command.RadosgwCmd,
 		command.MultusCmd,
 		command.CephFSSnapshotCmd,
